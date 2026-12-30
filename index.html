@@ -1,567 +1,235 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-chapter="0">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>Павел Котенев: инженерные кейсы (AI, Python, интеграции, L2)</title>
-<style>
-  :root {
-    --bg: #f6f7f9;
-    --surface: #ffffff;
-    --ink: #14171f;
-    --muted: #4c5566;
-    --line: #dde2ea;
-    --accent: #1d4ed8;
-    --accent-soft: #eef3ff;
-    --ok: #0f766e;
-    --ok-soft: #ecfdf5;
-    --code-bg: #121722;
-    --code-ink: #e6ecf5;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    font-family: "Segoe UI", "Roboto", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
-    color: var(--ink);
-    background: var(--bg);
-    line-height: 1.55;
-    font-size: 15.5px;
-  }
-  .wrap {
-    max-width: 980px;
-    margin: 0 auto;
-    padding: 32px 20px 64px;
-  }
-  header.hero {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 30px 30px 26px;
-    margin-bottom: 24px;
-  }
-  .eyebrow {
-    display: inline-block;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--accent);
-    background: var(--accent-soft);
-    padding: 4px 10px;
-    border-radius: 999px;
-    margin-bottom: 12px;
-  }
-  h1 {
-    margin: 0 0 8px;
-    font-size: clamp(28px, 4.4vw, 40px);
-    line-height: 1.12;
-    letter-spacing: -0.025em;
-  }
-  .subtitle {
-    margin: 0 0 18px;
-    font-size: 17px;
-    color: var(--muted);
-    max-width: 68ch;
-  }
-  .kpi-row {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin: 0 0 18px;
-  }
-  .kpi {
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 12px 14px;
-    background: #fafbfc;
-  }
-  .kpi b {
-    display: block;
-    font-size: 20px;
-    line-height: 1.2;
-    color: var(--ink);
-  }
-  .kpi span {
-    font-size: 13px;
-    color: var(--muted);
-  }
-  .contact-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 10px;
-    padding-top: 14px;
-    border-top: 1px solid var(--line);
-    font-size: 13.5px;
-    color: var(--muted);
-  }
-  .contact-bar a.pill {
-    color: var(--accent);
-    border-color: #c7d6fa;
-    background: var(--accent-soft);
-    text-decoration: none;
-    font-weight: 600;
-  }
-  .contact-bar a.pill:hover { border-color: var(--accent); }
-  .pill {
-    display: inline-block;
-    padding: 4px 10px;
-    border-radius: 999px;
-    border: 1px solid var(--line);
-    background: var(--surface);
-    font-size: 13px;
-    color: var(--ink);
-    font-weight: 500;
-  }
-  nav.jump {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 20px;
-  }
-  nav.jump a {
-    font-size: 13.5px;
-    font-weight: 600;
-    color: var(--ink);
-    text-decoration: none;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    padding: 7px 13px;
-    border-radius: 10px;
-  }
-  nav.jump a:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-  section.case {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 26px 28px;
-    margin-bottom: 20px;
-  }
-  .case-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 16px;
-    margin-bottom: 12px;
-  }
-  .case-num {
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ok);
-    background: var(--ok-soft);
-    padding: 3px 9px;
-    border-radius: 999px;
-    white-space: nowrap;
-  }
-  h2 {
-    margin: 4px 0 6px;
-    font-size: 22px;
-    line-height: 1.25;
-    letter-spacing: -0.015em;
-  }
-  .case-summary {
-    margin: 0 0 14px;
-    color: var(--muted);
-  }
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 16px;
-  }
-  .tag {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--accent);
-    background: var(--accent-soft);
-    padding: 3px 9px;
-    border-radius: 6px;
-  }
-  .diagram-box {
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: #fbfcfe;
-    padding: 12px;
-    margin-bottom: 16px;
-    overflow-x: auto;
-  }
-  .diagram-box svg {
-    display: block;
-    width: 100%;
-    height: auto;
-    min-width: 520px;
-  }
-  .cols {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
-  }
-  .col {
-    border-top: 2px solid var(--line);
-    padding-top: 10px;
-  }
-  .col h3 {
-    margin: 0 0 6px;
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--muted);
-  }
-  .col p, .col ul {
-    margin: 0;
-    font-size: 14px;
-  }
-  .col ul { padding-left: 17px; }
-  .col li { margin-bottom: 4px; }
-  .note {
-    margin-top: 14px;
-    padding: 10px 13px;
-    border-left: 3px solid var(--accent);
-    background: #f5f8ff;
-    font-size: 13.5px;
-    color: #27324a;
-    border-radius: 0 8px 8px 0;
-  }
-  .stack-box {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 24px 28px;
-    margin-bottom: 20px;
-  }
-  .stack-box h2 { margin-top: 0; }
-  .stack-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
-    margin-top: 12px;
-  }
-  .stack-item h3 {
-    margin: 0 0 4px;
-    font-size: 14px;
-    color: var(--accent);
-  }
-  .stack-item p {
-    margin: 0;
-    font-size: 14px;
-    color: var(--muted);
-  }
-  footer {
-    text-align: center;
-    font-size: 13px;
-    color: var(--muted);
-    padding-top: 8px;
-  }
-  @media (max-width: 720px) {
-    .wrap { padding: 16px 12px 44px; }
-    header.hero, section.case, .stack-box { padding: 20px 16px; }
-    .kpi-row, .cols, .stack-grid { grid-template-columns: 1fr; }
-    .case-head { flex-direction: column; gap: 6px; }
-  }
-  @media print {
-    body { background: #fff; font-size: 11px; }
-    .wrap { max-width: none; padding: 0; }
-    nav.jump { display: none; }
-    section.case, header.hero, .stack-box { break-inside: avoid; border-color: #cbd5e1; margin-bottom: 12px; padding: 14px 16px; }
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#07090C">
+  <meta name="description" content="Павел Котенев: инженер L2, интеграций и AI-автоматизации. Обезличенные кейсы: полнотекстовый поиск, отказоустойчивая автоматизация, оркестрация агентов и видео-конвейер.">
+  <title>Павел Котенев · Инженерные кейсы</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2307090C'/%3E%3Cpath d='M5 23L13 9h4L9 23zm10 0L23 9h4l-8 14z' fill='%23DCE6F2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      },
+      "integrity": {
+        "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js": "sha384-GY5FqjttLCFRt/McQbyaVdCk2O1IQtOeX8Py6NfD89BIAsIyJFRl4UgSXrk2vXAk"
+      }
+    }
+  </script>
 </head>
 <body>
-<div class="wrap">
-  <header class="hero">
-    <span class="eyebrow">Портфолио инженерных кейсов</span>
-    <h1>Павел Котенев</h1>
-    <p class="subtitle">Инженер технической поддержки L2/L3, интеграций и AI-автоматизации. Сочетаю диагностику продакшна (Linux, Docker, SQL, REST API, Python) со сборкой рабочих инструментов end-to-end через оркестрацию AI-агентов.</p>
-    <div class="kpi-row">
-      <div class="kpi">
-        <b>L2 + API</b>
-        <span>корпоративные системы и интеграции</span>
-      </div>
-      <div class="kpi">
-        <b>80+ / нед</b>
-        <span>обращений по SLA в прошлом месте</span>
-      </div>
-      <div class="kpi">
-        <b>20-30%</b>
-        <span>снижение повторов после базы знаний</span>
-      </div>
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+  <canvas id="bg3d" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#hero">
+      <span class="monogram" aria-hidden="true">PK</span>
+      <span class="brand-meta">
+        <span class="brand-name" data-en="Pavel Kotenev">Павел Котенев</span>
+        <span class="brand-sub" data-en="L2 · API · AUTOMATION">L2 · API · АВТОМАТИЗАЦИЯ</span>
+      </span>
+    </a>
+    <div class="topbar-right">
+      <span id="counter" class="mono">01 / 06</span>
+      <button id="langToggle" class="lang-btn mono" type="button" aria-label="Переключить на английский" data-en-aria-label="Switch to Russian">EN</button>
     </div>
-    <div class="contact-bar">
-      <span class="pill">Удаленно (РФ, UTC+5 Тюмень / Москва)</span>
-      <a class="pill" href="https://t.me/sunderergod">Telegram: @sunderergod</a>
-      <a class="pill" href="mailto:kotenevp35@mail.ru">kotenevp35@mail.ru</a>
-    </div>
+    <div class="progress-track" aria-hidden="true"><div id="progressBar"></div></div>
   </header>
 
-  <nav class="jump" aria-label="Навигация по кейсам">
-    <a href="#case-1">01. Поиск по архиву цен (FTS5)</a>
-    <a href="#case-2">02. Устойчивый Telegram-агент</a>
-    <a href="#case-3">03. Оркестрация AI-агентов и QA</a>
-    <a href="#case-4">04. Видео-конвейер (Remotion + Whisper)</a>
-    <a href="#stack">Стек и ограничения</a>
+  <nav class="rail" aria-label="Навигация по разделам" data-en-aria-label="Section navigation">
+    <a href="#hero" aria-current="location" title="Введение" aria-label="Раздел 1: Введение" data-en-title="Intro" data-en-aria-label="Section 1: Intro"><span>01</span></a>
+    <a href="#case-1" title="Поиск FTS5" aria-label="Раздел 2: Поиск FTS5" data-en-title="FTS5 Search" data-en-aria-label="Section 2: FTS5 Search"><span>02</span></a>
+    <a href="#case-2" title="Сетевой агент" aria-label="Раздел 3: Telegram-бот" data-en-title="Telegram Bot" data-en-aria-label="Section 3: Telegram Bot"><span>03</span></a>
+    <a href="#case-3" title="Оркестрация AI" aria-label="Раздел 4: Оркестрация AI" data-en-title="AI Orchestration" data-en-aria-label="Section 4: AI Orchestration"><span>04</span></a>
+    <a href="#case-4" title="Видео-конвейер" aria-label="Раздел 5: Видео-конвейер" data-en-title="Media Pipeline" data-en-aria-label="Section 5: Media Pipeline"><span>05</span></a>
+    <a href="#stack" title="Стек и связь" aria-label="Раздел 6: Стек и связь" data-en-title="Stack & Contact" data-en-aria-label="Section 6: Stack and Contact"><span>06</span></a>
   </nav>
 
-  <section class="case" id="case-1">
-    <div class="case-head">
-      <div>
-        <h2>Сервис агрегации и полнотекстового поиска по архиву цен</h2>
+  <main>
+    <section id="hero" class="chapter align-left" data-idx="0">
+      <div class="panel hero-panel">
+        <p class="kicker mono" data-en="OPERATIONS · INTEGRATIONS · AI ENGINEERING">ЭКСПЛУАТАЦИЯ · ИНТЕГРАЦИИ · AI-ИНЖЕНЕРИЯ</p>
+        <h1 data-en="Production operations and AI-native automation.">Эксплуатация систем и AI-автоматизация.</h1>
+        <p class="lead" data-en="I diagnose real infrastructure, REST APIs, Linux and Docker containers, and turn recurring bottlenecks into automated Python services and multi-agent pipelines.">Диагностирую сбои продакшна (Linux, Docker, SQL, REST API, Python) и превращаю повторяющуюся рутину в устойчивые сервисы и многоагентные пайплайны.</p>
+        <div class="metrics">
+          <div class="metric">
+            <b>L2 + API</b>
+            <span data-en="production incidents & integrations">инциденты и интеграции</span>
+          </div>
+          <div class="metric">
+            <b data-en="80+ / wk">80+ / нед</b>
+            <span data-en="SLA tickets previously">заявок по SLA ранее</span>
+          </div>
+          <div class="metric">
+            <b>20-30%</b>
+            <span data-en="fewer repeats via KB">меньше повторов (БЗ)</span>
+          </div>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#case-1" data-en="Explore cases">Смотреть кейсы</a>
+          <a class="btn btn-ghost" href="https://t.me/sunderergod" target="_blank" rel="noopener noreferrer">Telegram @sunderergod</a>
+        </div>
+        <p class="scroll-hint mono" data-en="Scroll to navigate 3D scenes">Листай вниз: 3D-сцена реагирует на каждый кейс</p>
       </div>
-      <span class="case-num">Кейс 01</span>
-    </div>
-    <p class="case-summary">Локальный Python-сервис для сохранения исторических снимков каталога товаров и быстрого поиска по архиву без повторных запросов к внешним источникам.</p>
-    <div class="tags">
-      <span class="tag">Python</span>
-      <span class="tag">SQLite FTS5</span>
-      <span class="tag">HTTP / JSON</span>
-      <span class="tag">Дедупликация</span>
-    </div>
-    <div class="diagram-box" aria-label="Схема кейса 01">
-      <svg viewBox="0 0 760 110" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <marker id="arr1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#1d4ed8"/></marker>
-        </defs>
-        <rect x="10" y="25" width="160" height="60" rx="10" fill="#eef3ff" stroke="#1d4ed8"/>
-        <text x="90" y="51" text-anchor="middle" font-size="13" font-weight="700" fill="#14171f">Внешние снимки</text>
-        <text x="90" y="69" text-anchor="middle" font-size="11" fill="#4c5566">JSON / CSV</text>
-        <line x1="170" y1="55" x2="215" y2="55" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr1)"/>
-        <rect x="218" y="25" width="165" height="60" rx="10" fill="#fff" stroke="#cbd5e1"/>
-        <text x="300" y="51" text-anchor="middle" font-size="13" font-weight="700" fill="#14171f">Импорт снимков</text>
-        <text x="300" y="69" text-anchor="middle" font-size="11" fill="#4c5566">дата и атрибуты</text>
-        <line x1="383" y1="55" x2="428" y2="55" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr1)"/>
-        <rect x="431" y="25" width="150" height="60" rx="10" fill="#ecfdf5" stroke="#0f766e"/>
-        <text x="506" y="51" text-anchor="middle" font-size="13" font-weight="700" fill="#14171f">SQLite + FTS5</text>
-        <text x="506" y="69" text-anchor="middle" font-size="11" fill="#4c5566">локальный индекс</text>
-        <line x1="581" y1="55" x2="626" y2="55" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr1)"/>
-        <rect x="629" y="25" width="121" height="60" rx="10" fill="#fff" stroke="#cbd5e1"/>
-        <text x="689" y="51" text-anchor="middle" font-size="13" font-weight="700" fill="#14171f">Выборка</text>
-        <text x="689" y="69" text-anchor="middle" font-size="11" fill="#4c5566">без сети</text>
-      </svg>
-    </div>
-    <div class="cols">
-      <div class="col">
-        <h3>Задача</h3>
-        <p>Повторные запросы к витринам упираются в лимиты и не дают сравнивать прошлые периоды. Нужен быстрый локальный поиск по уже собранным данным.</p>
-      </div>
-      <div class="col">
-        <h3>Решение</h3>
-        <ul>
-          <li>Разделение слоя импорта снимков и слоя хранения.</li>
-          <li>Индекс SQLite FTS5 для полнотекстового поиска по названиям и атрибутам.</li>
-          <li>Фиксация даты снимка и ключевых атрибутов товара.</li>
-        </ul>
-      </div>
-      <div class="col">
-        <h3>Результат</h3>
-        <p>Архивные выборки выполняются локально без лишних обращений к внешнему источнику. Код готов к повторному использованию для пилотов мониторинга цен.</p>
-      </div>
-    </div>
-    <div class="note">Обезличенное описание личной разработки: коммерческие данные, внутренние адреса и учетные записи из публичных материалов исключены.</div>
-  </section>
+    </section>
 
-  <section class="case" id="case-2">
-    <div class="case-head">
-      <div>
-        <h2>Отказоустойчивый Telegram-агент с горячей перезагрузкой прокси</h2>
-      </div>
-      <span class="case-num">Кейс 02</span>
-    </div>
-    <p class="case-summary">Продакшн-бот на Python для приема текстовых и голосовых задач с телефона, маршрутизации в локальные инструменты и автоматического восстановления связи.</p>
-    <div class="tags">
-      <span class="tag">Python</span>
-      <span class="tag">urllib</span>
-      <span class="tag">Windows Task Scheduler</span>
-      <span class="tag">Proxy hot-reload</span>
-      <span class="tag">Self-recovery</span>
-    </div>
-    <div class="diagram-box" aria-label="Схема кейса 02">
-      <svg viewBox="0 0 760 110" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <marker id="arr2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#1d4ed8"/></marker>
-        </defs>
-        <rect x="10" y="25" width="145" height="60" rx="10" fill="#eef3ff" stroke="#1d4ed8"/>
-        <text x="82" y="51" text-anchor="middle" font-size="13" font-weight="700" fill="#14171f">Telegram API</text>
-        <text x="82" y="69" text-anchor="middle" font-size="11" fill="#4c5566">текст + голос</text>
-        <line x1="155" y1="55" x2="200" y2="55" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr2)"/>
-        <rect x="203" y="25" width="175" height="60" rx="10" fill="#fff" stroke="#cbd5e1"/>
-        <text x="290" y="51" text-anchor="middle" font-size="13" font-weight="700" fill="#14171f">Агент (long polling)</text>
-        <text x="290" y="69" text-anchor="middle" font-size="11" fill="#4c5566">проверка доступности</text>
-        <line x1="378" y1="55" x2="423" y2="55" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr2)"/>
-        <rect x="426" y="25" width="165" height="60" rx="10" fill="#ecfdf5" stroke="#0f766e"/>
-        <text x="508" y="51" text-anchor="middle" font-size="13" font-weight="700" fill="#14171f">Hot-reload конфига</text>
-        <text x="508" y="69" text-anchor="middle" font-size="11" fill="#4c5566">прокси без рестарта</text>
-        <line x1="591" y1="55" x2="636" y2="55" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr2)"/>
-        <rect x="639" y="25" width="111" height="60" rx="10" fill="#fff" stroke="#cbd5e1"/>
-        <text x="694" y="51" text-anchor="middle" font-size="13" font-weight="700" fill="#14171f">Task Scheduler</text>
-        <text x="694" y="69" text-anchor="middle" font-size="11" fill="#4c5566">автозапуск</text>
-      </svg>
-    </div>
-    <div class="cols">
-      <div class="col">
-        <h3>Задача</h3>
-        <p>При смене сетевого маршрута или прокси фоновый бот зависал и терял сообщения, пока его не перезапускали вручную.</p>
-      </div>
-      <div class="col">
-        <h3>Решение</h3>
-        <ul>
-          <li>Реализация на стандартной библиотеке Python (urllib) без тяжелых зависимостей.</li>
-          <li>Перечитывание параметров прокси на лету без остановки цикла обработки.</li>
-          <li>Логирование сбоев и автоматический перезапуск через планировщик задач.</li>
-        </ul>
-      </div>
-      <div class="col">
-        <h3>Результат</h3>
-        <p>Устойчивая ежедневная работа с голосовыми и текстовыми поручениями. Быстрая диагностика обрывов связи по журналу событий.</p>
-      </div>
-    </div>
-  </section>
+    <section id="case-1" class="chapter align-right" data-idx="1">
+      <article class="panel case-panel">
+        <div class="case-meta mono">
+          <span class="badge">CASE 01</span>
+          <span data-en="ARCHIVE SEARCH ENGINE">ПОИСКОВЫЙ ИНДЕКС</span>
+        </div>
+        <h2 data-en="Price Archive Aggregation & Full-Text Search">Агрегация архива цен и полнотекстовый поиск</h2>
+        <p class="summary" data-en="Local Python service that captures historical catalog snapshots and executes instant offline lookups via SQLite FTS5 without hammering external endpoints.">Локальный Python-сервис: сохраняет исторические снимки каталога и ищет по архиву без повторных обращений к внешнему источнику.</p>
+        <div class="tags mono">
+          <span>Python</span><span>SQLite FTS5</span><span>JSON / CSV</span><span>Offline Index</span>
+        </div>
+        <div class="triad">
+          <div>
+            <h3 data-en="Problem">Задача</h3>
+            <p data-en="Repeated fetches hit rate limits and lose historical price context across time.">Повторные запросы упираются в лимиты и не дают сравнивать прошлые периоды.</p>
+          </div>
+          <div>
+            <h3 data-en="Architecture">Решение</h3>
+            <p data-en="Separated snapshot ingestion from storage, indexed titles and attributes with SQLite FTS5.">Разделил слой импорта и хранения, построил полнотекстовый индекс SQLite FTS5 по названиям и атрибутам.</p>
+          </div>
+          <div>
+            <h3 data-en="Outcome">Итог</h3>
+            <p data-en="Historical queries run locally with zero redundant network traffic; clean base for monitoring pilots.">Выборка по архиву работает локально без лишней нагрузки на сеть. Готовая основа для пилотов мониторинга.</p>
+          </div>
+        </div>
+        <p class="foot-note" data-en="Anonymized personal build: commercial data and internal endpoints excluded.">Обезличенная личная разработка: коммерческие данные и внутренние адреса исключены.</p>
+      </article>
+    </section>
 
-  <section class="case" id="case-3">
-    <div class="case-head">
-      <div>
-        <h2>Система оркестрации AI-агентов и автоматического контроля качества</h2>
-      </div>
-      <span class="case-num">Кейс 03</span>
-    </div>
-    <p class="case-summary">Рабочий конвейер, где несколько моделей работают по спецификации, а результат проверяется независимым ревьюером, линтером и чек-листом безопасности.</p>
-    <div class="tags">
-      <span class="tag">Claude Code</span>
-      <span class="tag">Codex</span>
-      <span class="tag">Gemini</span>
-      <span class="tag">Code Review</span>
-      <span class="tag">OWASP Top 10</span>
-      <span class="tag">Python lint</span>
-    </div>
-    <div class="diagram-box" aria-label="Схема кейса 03">
-      <svg viewBox="0 0 760 110" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <marker id="arr3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#1d4ed8"/></marker>
-        </defs>
-        <rect x="10" y="25" width="145" height="60" rx="10" fill="#eef3ff" stroke="#1d4ed8"/>
-        <text x="82" y="51" text-anchor="middle" font-size="13" font-weight="700" fill="#14171f">Спецификация</text>
-        <text x="82" y="69" text-anchor="middle" font-size="11" fill="#4c5566">критерии + риски</text>
-        <line x1="155" y1="55" x2="200" y2="55" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr3)"/>
-        <rect x="203" y="25" width="170" height="60" rx="10" fill="#fff" stroke="#cbd5e1"/>
-        <text x="288" y="51" text-anchor="middle" font-size="13" font-weight="700" fill="#14171f">Исполнение агентом</text>
-        <text x="288" y="69" text-anchor="middle" font-size="11" fill="#4c5566">изолированные задачи</text>
-        <line x1="373" y1="55" x2="418" y2="55" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr3)"/>
-        <rect x="421" y="25" width="165" height="60" rx="10" fill="#ecfdf5" stroke="#0f766e"/>
-        <text x="503" y="51" text-anchor="middle" font-size="13" font-weight="700" fill="#14171f">Свежее ревью</text>
-        <text x="503" y="69" text-anchor="middle" font-size="11" fill="#4c5566">баги + OWASP</text>
-        <line x1="586" y1="55" x2="631" y2="55" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr3)"/>
-        <rect x="634" y="25" width="116" height="60" rx="10" fill="#fff" stroke="#cbd5e1"/>
-        <text x="692" y="51" text-anchor="middle" font-size="13" font-weight="700" fill="#14171f">Smoke-тест</text>
-        <text x="692" y="69" text-anchor="middle" font-size="11" fill="#4c5566">факт в логах</text>
-      </svg>
-    </div>
-    <div class="cols">
-      <div class="col">
-        <h3>Задача</h3>
-        <p>Один AI-чат часто теряет контекст, молча пропускает ошибки кодировки, оставляет зависшие процессы или выдумывает успешную проверку.</p>
-      </div>
-      <div class="col">
-        <h3>Решение</h3>
-        <ul>
-          <li>Обязательный шаг независимого ревью перед сдачей нетривиальной правки.</li>
-          <li>Контроль тихих сбоев, таймаутов, прав доступа и утечки секретов (OWASP).</li>
-          <li>Автопроверка русского текста скриптом lint.py и тесты с реальным запуском.</li>
-        </ul>
-      </div>
-      <div class="col">
-        <h3>Результат</h3>
-        <p>Ошибки ловятся до сдачи: проверены кириллические границы в линтере, корректное закрытие headless-браузеров без утечек процессов и SHA-256 при установке утилит.</p>
-      </div>
-    </div>
-  </section>
+    <section id="case-2" class="chapter align-left" data-idx="2">
+      <article class="panel case-panel">
+        <div class="case-meta mono">
+          <span class="badge">CASE 02</span>
+          <span data-en="RESILIENT AUTOMATION">ОТКАЗОУСТОЙЧИВОСТЬ</span>
+        </div>
+        <h2 data-en="Self-Recovering Telegram Bot with Hot Proxy Reload">Telegram-бот с горячей перезагрузкой прокси</h2>
+        <p class="summary" data-en="Background Python service on standard library urllib that routes mobile text/voice tasks and recovers live when network routes shift.">Фоновый Python-сервис на стандартном urllib без тяжёлых зависимостей: принимает текстовые и голосовые задачи, сам восстанавливает связь.</p>
+        <div class="tags mono">
+          <span>Python</span><span>urllib</span><span>Hot-Reload</span><span>Task Scheduler</span>
+        </div>
+        <div class="triad">
+          <div>
+            <h3 data-en="Problem">Задача</h3>
+            <p data-en="Proxy or network changes silently froze background polling and dropped incoming messages.">При смене прокси или маршрута фоновый бот зависал и терял сообщения до ручного перезапуска.</p>
+          </div>
+          <div>
+            <h3 data-en="Architecture">Решение</h3>
+            <p data-en="Live proxy config hot-reload inside the polling loop, structured error logging and OS-level auto-restart.">Перечитывание настроек прокси на лету без рестарта, логирование сбоев и автозапуск через планировщик ОС.</p>
+          </div>
+          <div>
+            <h3 data-en="Outcome">Итог</h3>
+            <p data-en="Reliable daily remote dispatch from phone with transparent diagnostics on every disconnect.">Устойчивая ежедневная работа с телефона и прозрачная диагностика обрывов по журналу.</p>
+          </div>
+        </div>
+      </article>
+    </section>
 
-  <section class="case" id="case-4">
-    <div class="case-head">
-      <div>
-        <h2>Автоматизированный видео-конвейер с word-level субтитрами</h2>
-      </div>
-      <span class="case-num">Кейс 04</span>
-    </div>
-    <p class="case-summary">Воспроизводимый пайплайн сборки коротких роликов из сценария и голосовой дорожки без ручной нарезки звука.</p>
-    <div class="tags">
-      <span class="tag">Python</span>
-      <span class="tag">Remotion</span>
-      <span class="tag">ffmpeg</span>
-      <span class="tag">Local Whisper</span>
-      <span class="tag">QA кадров</span>
-    </div>
-    <div class="diagram-box" aria-label="Схема кейса 04">
-      <svg viewBox="0 0 760 110" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <marker id="arr4" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#1d4ed8"/></marker>
-        </defs>
-        <rect x="10" y="25" width="145" height="60" rx="10" fill="#eef3ff" stroke="#1d4ed8"/>
-        <text x="82" y="51" text-anchor="middle" font-size="13" font-weight="700" fill="#14171f">Голос + сценарий</text>
-        <text x="82" y="69" text-anchor="middle" font-size="11" fill="#4c5566">ffmpeg подготовка</text>
-        <line x1="155" y1="55" x2="200" y2="55" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr4)"/>
-        <rect x="203" y="25" width="165" height="60" rx="10" fill="#fff" stroke="#cbd5e1"/>
-        <text x="285" y="51" text-anchor="middle" font-size="13" font-weight="700" fill="#14171f">Локальный Whisper</text>
-        <text x="285" y="69" text-anchor="middle" font-size="11" fill="#4c5566">тайминги по словам</text>
-        <line x1="368" y1="55" x2="413" y2="55" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr4)"/>
-        <rect x="416" y="25" width="165" height="60" rx="10" fill="#ecfdf5" stroke="#0f766e"/>
-        <text x="498" y="51" text-anchor="middle" font-size="13" font-weight="700" fill="#14171f">Remotion сборка</text>
-        <text x="498" y="69" text-anchor="middle" font-size="11" fill="#4c5566">динамика и субтитры</text>
-        <line x1="581" y1="55" x2="626" y2="55" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr4)"/>
-        <rect x="629" y="25" width="121" height="60" rx="10" fill="#fff" stroke="#cbd5e1"/>
-        <text x="689" y="51" text-anchor="middle" font-size="13" font-weight="700" fill="#14171f">QA и экспорт</text>
-        <text x="689" y="69" text-anchor="middle" font-size="11" fill="#4c5566">финальный MP4</text>
-      </svg>
-    </div>
-    <div class="cols">
-      <div class="col">
-        <h3>Задача</h3>
-        <p>Ручная сборка субтитров, переходов и проверка звука отнимают часы на один короткий ролик и плохо масштабируются.</p>
-      </div>
-      <div class="col">
-        <h3>Решение</h3>
-        <ul>
-          <li>Нормализация аудио через ffmpeg и локальная транскрибация Whisper с таймингами каждого слова.</li>
-          <li>Параметризованные шаблоны в Remotion с программной синхронизацией сцен.</li>
-          <li>Проверка ключевых кадров и звукового баланса до финального рендера.</li>
-        </ul>
-      </div>
-      <div class="col">
-        <h3>Результат</h3>
-        <p>Полный локальный цикл без облачных подписок на расшифровку: от сырой записи голоса до проверенного вертикального видео.</p>
-      </div>
-    </div>
-  </section>
+    <section id="case-3" class="chapter align-right" data-idx="3">
+      <article class="panel case-panel">
+        <div class="case-meta mono">
+          <span class="badge">CASE 03</span>
+          <span data-en="MULTI-AGENT QA">ОРКЕСТРАЦИЯ AI И QA</span>
+        </div>
+        <h2 data-en="Multi-Agent Engineering Pipeline & Safety Gates">Оркестрация AI-агентов и независимый контроль качества</h2>
+        <p class="summary" data-en="Specification-driven workflow combining Claude Code, Codex and Gemini with fresh-context code review, OWASP checks and deterministic Python gates.">Рабочий конвейер по спецификации: несколько моделей исполняют задачи, а результат проверяет независимый ревьюер, линтер и чек-лист OWASP.</p>
+        <div class="tags mono">
+          <span>Claude Code</span><span>Codex</span><span>Gemini</span><span>OWASP</span><span>Lint</span>
+        </div>
+        <div class="triad">
+          <div>
+            <h3 data-en="Problem">Задача</h3>
+            <p data-en="Single-chat AI coding drops context, swallows encoding errors, leaves orphan processes or hallucinates checks.">Один чат теряет контекст, глотает ошибки кодировки, оставляет висячие процессы и выдумывает тесты.</p>
+          </div>
+          <div>
+            <h3 data-en="Architecture">Решение</h3>
+            <p data-en="Isolated execution (empty cwd, env without secrets), mandatory fresh-context review, deterministic lint and smoke verification before handoff.">Изолированный запуск (пустой cwd, env без секретов), обязательное свежее ревью, детерминированный линтер и живой smoke-тест.</p>
+          </div>
+          <div>
+            <h3 data-en="Outcome">Итог</h3>
+            <p data-en="Catches subtle bugs before delivery: regex boundaries, browser process leaks, encoding traps and SHA-256 verification.">Ошибки ловятся до сдачи: границы регулярных выражений, утечки headless-браузеров, кодировки и проверка SHA-256.</p>
+          </div>
+        </div>
+      </article>
+    </section>
 
-  <section class="stack-box" id="stack">
-    <h2>Честно о стеке и границах опыта</h2>
-    <div class="stack-grid">
-      <div class="stack-item">
-        <h3>Уверенный продакшн</h3>
-        <p>Linux (SSH, журналы, сеть, диски), Docker (диагностика и логи), REST API, Swagger UI, HTTP-коды, JSON, SQL (MS SQL Server, SQLite FTS5), InfluxDB, Python-скрипты автоматизации, Windows Server, VPN, SLA, ITSM.</p>
-      </div>
-      <div class="stack-item">
-        <h3>Ежедневная AI-практика</h3>
-        <p>Claude Code, Codex, Gemini, проектирование многошаговых пайплайнов, code review свежим контекстом, проверки безопасности (OWASP), Playwright, Remotion, ffmpeg, локальный Whisper.</p>
-      </div>
-      <div class="stack-item">
-        <h3>Базовый уровень (в развитии)</h3>
-        <p>PostgreSQL (базовые запросы и диагностика), FastAPI, pytest, CI/CD, RAG-пайплайны и оценка качества LLM.</p>
-      </div>
-      <div class="stack-item">
-        <h3>Чего не заявляю</h3>
-        <p>Не заявляю 3+ лет коммерческой разработки на Java/Node.js/C# или продакшн-эксплуатации Kubernetes и OpenStack. При этом быстро разбираюсь в коде, API и инфраструктуре по логам и документации (английский B1).</p>
-      </div>
-    </div>
-  </section>
+    <section id="case-4" class="chapter align-left" data-idx="4">
+      <article class="panel case-panel">
+        <div class="case-meta mono">
+          <span class="badge">CASE 04</span>
+          <span data-en="MEDIA PIPELINE">ВИДЕО-КОНВЕЙЕР</span>
+        </div>
+        <h2 data-en="Automated Video Assembly with Word-Level Timing">Автоматический видео-конвейер с word-level субтитрами</h2>
+        <p class="summary" data-en="Fully local media pipeline turning raw voice recordings and scripts into verified vertical videos without manual audio slicing or cloud transcription.">Локальный цикл без облачных подписок: от сырого голоса и сценария до проверенного видео с точными таймингами каждого слова.</p>
+        <div class="tags mono">
+          <span>Python</span><span>Remotion</span><span>ffmpeg</span><span>Local Whisper</span>
+        </div>
+        <div class="triad">
+          <div>
+            <h3 data-en="Problem">Задача</h3>
+            <p data-en="Manual subtitle timing, transitions and audio QA consume hours per short clip and do not scale.">Ручная раскладка субтитров, переходов и проверка звука съедают часы на один короткий ролик.</p>
+          </div>
+          <div>
+            <h3 data-en="Architecture">Решение</h3>
+            <p data-en="ffmpeg normalization, local Whisper word timestamps, parameterized Remotion templates and automated keyframe checks.">Нормализация через ffmpeg, локальный Whisper с пословными таймингами, параметризованные шаблоны в Remotion и QA кадров.</p>
+          </div>
+          <div>
+            <h3 data-en="Outcome">Итог</h3>
+            <p data-en="Reproducible local rendering from voice to MP4 with visual verification prior to final export.">Воспроизводимый рендер из голоса в MP4 с проверкой ключевых кадров до финального экспорта.</p>
+          </div>
+        </div>
+      </article>
+    </section>
 
-  <footer>
-    Павел Котенев &middot; Нижневартовский государственный университет (ИВТ, бакалавр, 2025) &middot; Обновлено 30 декабря 2026
-  </footer>
-</div>
+    <section id="stack" class="chapter align-center" data-idx="5">
+      <div class="panel stack-panel">
+        <div class="case-meta mono">
+          <span class="badge">CAPABILITIES</span>
+          <span data-en="HONEST BOUNDARIES">ЧЕСТНО О СТЕКЕ</span>
+        </div>
+        <h2 data-en="Stack, experience boundaries & contact">Стек, границы опыта и связь</h2>
+        <div class="stack-grid">
+          <div class="stack-card">
+            <h3 data-en="Production core">Уверенный продакшн</h3>
+            <p data-en="Linux (SSH, logs, networking, disks), Docker (logs and diagnostics), REST API, Swagger UI, HTTP codes, JSON, SQL (MS SQL Server, SQLite FTS5), InfluxDB, Python automation, Windows Server, VPN, SLA, ITSM.">Linux (SSH, журналы, сеть, диски), Docker (логи и диагностика), REST API, Swagger UI, HTTP-коды, JSON, SQL (MS SQL Server, SQLite FTS5), InfluxDB, Python-автоматизация, Windows Server, VPN, SLA, ITSM.</p>
+          </div>
+          <div class="stack-card">
+            <h3 data-en="Daily AI workflow">Ежедневная AI-практика</h3>
+            <p data-en="Claude Code, Codex, Gemini, multi-agent orchestration, fresh-context code review, OWASP security checks, Playwright, Remotion, ffmpeg, local Whisper.">Claude Code, Codex, Gemini, оркестрация агентов, свежее code review, проверки безопасности (OWASP), Playwright, Remotion, ffmpeg, локальный Whisper.</p>
+          </div>
+          <div class="stack-card">
+            <h3 data-en="Growing into">В активном развитии</h3>
+            <p data-en="PostgreSQL (indexes, query plans), FastAPI, pytest, CI/CD, RAG pipelines and LLM response evaluation (evals).">PostgreSQL (индексы, планы запросов), FastAPI, pytest, CI/CD, RAG-пайплайны и оценка качества ответов LLM (evals).</p>
+          </div>
+          <div class="stack-card">
+            <h3 data-en="What I do not claim">Чего не заявляю</h3>
+            <p data-en="I do not claim 3+ years of commercial Java/Node.js/C# or production Kubernetes/OpenStack. I ramp up fast using logs, code reading and English B1 documentation.">Не заявляю 3+ лет коммерческой разработки на Java/Node.js/C# или продакшн Kubernetes/OpenStack. Быстро разбираюсь по логам, коду и документации (английский B1).</p>
+          </div>
+        </div>
+        <div class="contact-footer">
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://t.me/sunderergod" target="_blank" rel="noopener">Telegram @sunderergod</a>
+            <a class="btn btn-ghost" href="mailto:kotenevp35@mail.ru">kotenevp35@mail.ru</a>
+          </div>
+          <p class="edu mono" data-en="Nizhnevartovsk State University · CS Bachelor 2025 · Remote (UTC+5)">НВГУ · Информатика и вычислительная техника (бакалавр, 2025) · Удалённо (РФ, UTC+5)</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./scene.js"></script>
 </body>
 </html>

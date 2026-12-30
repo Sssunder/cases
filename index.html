@@ -1,234 +1,284 @@
 <!doctype html>
-<html lang="ru" data-chapter="0">
+<html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#07090C">
-  <meta name="description" content="Павел Котенев: инженер L2, интеграций и AI-автоматизации. Обезличенные кейсы: полнотекстовый поиск, отказоустойчивая автоматизация, оркестрация агентов и видео-конвейер.">
+  <meta name="description" content="Павел Котенев: инженер L2, интеграций и AI-автоматизации. Интерактивный WebGL2 скролл-кейс: поиск FTS5, Telegram-бот, оркестрация AI и видео-конвейер.">
   <title>Павел Котенев · Инженерные кейсы</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2307090C'/%3E%3Cpath d='M5 23L13 9h4L9 23zm10 0L23 9h4l-8 14z' fill='%23DCE6F2'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2307090C'/%3E%3Cpath d='M6 23L13 9h3.5L9.5 23zm6.5 0L19.5 9H23l-7 14zm6.5 0L26 9h2l-7 14z' fill='%237FB3FF'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
-      },
-      "integrity": {
-        "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js": "sha384-GY5FqjttLCFRt/McQbyaVdCk2O1IQtOeX8Py6NfD89BIAsIyJFRl4UgSXrk2vXAk"
-      }
-    }
-  </script>
 </head>
 <body>
-  <div class="ambient" aria-hidden="true"></div>
-  <div class="grid-overlay" aria-hidden="true"></div>
-  <canvas id="bg3d" aria-hidden="true"></canvas>
-  <div class="grain" aria-hidden="true"></div>
+  <div id="track" aria-hidden="true"></div>
 
-  <header class="topbar">
-    <a class="brand" href="#hero">
-      <span class="monogram" aria-hidden="true">PK</span>
-      <span class="brand-meta">
-        <span class="brand-name" data-en="Pavel Kotenev">Павел Котенев</span>
-        <span class="brand-sub" data-en="L2 · API · AUTOMATION">L2 · API · АВТОМАТИЗАЦИЯ</span>
-      </span>
-    </a>
-    <div class="topbar-right">
-      <span id="counter" class="mono">01 / 06</span>
-      <button id="langToggle" class="lang-btn mono" type="button" aria-label="Переключить на английский" data-en-aria-label="Switch to Russian">EN</button>
-    </div>
-    <div class="progress-track" aria-hidden="true"><div id="progressBar"></div></div>
-  </header>
+  <div id="stage">
+    <canvas id="gl" aria-hidden="true"></canvas>
 
-  <nav class="rail" aria-label="Навигация по разделам" data-en-aria-label="Section navigation">
-    <a href="#hero" aria-current="location" title="Введение" aria-label="Раздел 1: Введение" data-en-title="Intro" data-en-aria-label="Section 1: Intro"><span>01</span></a>
-    <a href="#case-1" title="Поиск FTS5" aria-label="Раздел 2: Поиск FTS5" data-en-title="FTS5 Search" data-en-aria-label="Section 2: FTS5 Search"><span>02</span></a>
-    <a href="#case-2" title="Сетевой агент" aria-label="Раздел 3: Telegram-бот" data-en-title="Telegram Bot" data-en-aria-label="Section 3: Telegram Bot"><span>03</span></a>
-    <a href="#case-3" title="Оркестрация AI" aria-label="Раздел 4: Оркестрация AI" data-en-title="AI Orchestration" data-en-aria-label="Section 4: AI Orchestration"><span>04</span></a>
-    <a href="#case-4" title="Видео-конвейер" aria-label="Раздел 5: Видео-конвейер" data-en-title="Media Pipeline" data-en-aria-label="Section 5: Media Pipeline"><span>05</span></a>
-    <a href="#stack" title="Стек и связь" aria-label="Раздел 6: Стек и связь" data-en-title="Stack & Contact" data-en-aria-label="Section 6: Stack and Contact"><span>06</span></a>
-  </nav>
+    <header class="nav" id="nav">
+      <a class="brand" href="#top" data-jump="0" aria-label="В начало" data-en-aria-label="Back to top">
+        <svg class="logo-mark" viewBox="0 0 28 22" width="28" height="22" aria-hidden="true">
+          <defs>
+            <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#EAF4FF"/>
+              <stop offset="52%" stop-color="#7FB3FF"/>
+              <stop offset="100%" stop-color="#38D9C0"/>
+            </linearGradient>
+          </defs>
+          <path d="M1 21L8.5 1h3.2L4.2 21z" fill="url(#brandGrad)"/>
+          <path d="M9.5 21L17 1h3.2l-7.5 20z" fill="url(#brandGrad)" opacity="0.88"/>
+          <path d="M18 21L25.5 1h1.6L20.4 21z" fill="url(#brandGrad)" opacity="0.62"/>
+        </svg>
+        <span class="brand-text" data-en="Pavel Kotenev">Павел Котенев</span>
+      </a>
 
-  <main>
-    <section id="hero" class="chapter align-left" data-idx="0">
-      <div class="panel hero-panel">
-        <p class="kicker mono" data-en="OPERATIONS · INTEGRATIONS · AI ENGINEERING">ЭКСПЛУАТАЦИЯ · ИНТЕГРАЦИИ · AI-ИНЖЕНЕРИЯ</p>
-        <h1 data-en="Production operations and AI-native automation.">Эксплуатация систем и AI-автоматизация.</h1>
-        <p class="lead" data-en="I diagnose real infrastructure, REST APIs, Linux and Docker containers, and turn recurring bottlenecks into automated Python services and multi-agent pipelines.">Диагностирую сбои продакшна (Linux, Docker, SQL, REST API, Python) и превращаю повторяющуюся рутину в устойчивые сервисы и многоагентные пайплайны.</p>
-        <div class="metrics">
-          <div class="metric">
-            <b>L2 + API</b>
-            <span data-en="production incidents & integrations">инциденты и интеграции</span>
-          </div>
-          <div class="metric">
-            <b data-en="80+ / wk">80+ / нед</b>
-            <span data-en="SLA tickets previously">заявок по SLA ранее</span>
-          </div>
-          <div class="metric">
-            <b>20-30%</b>
-            <span data-en="fewer repeats via KB">меньше повторов (БЗ)</span>
+      <nav class="nav-links" aria-label="Навигация по истории" data-en-aria-label="Story navigation">
+        <button type="button" data-jump="0" data-en="OVERVIEW">ПОТОК</button>
+        <button type="button" data-jump="2.1" data-en="PROCESS">ПОДХОД</button>
+        <button type="button" data-jump="10.2" data-en="QUALITY">КОНТРОЛЬ</button>
+        <button type="button" data-jump="18" data-en="CASES">КЕЙСЫ</button>
+      </nav>
+
+      <div class="nav-right">
+        <button id="langToggle" class="pill-dark mono" type="button" aria-label="Переключить на английский" data-en-aria-label="Switch to Russian">EN</button>
+        <button type="button" class="pill-dark nav-cta" data-jump="18" data-en="OPEN CASES">ОТКРЫТЬ КЕЙСЫ</button>
+      </div>
+    </header>
+
+    <div class="progress-rail" aria-hidden="true"><div id="progressBar"></div></div>
+
+    <!-- MOMENT A: HERO (directly on the open dark WebGL2 canvas, zero box) -->
+    <section id="hero" class="story-block hero-block" aria-labelledby="heroTitle">
+      <p class="eyebrow" data-scramble data-en="L2 · API · AI AUTOMATION">
+        <span class="ring-icon" aria-hidden="true"></span>
+        <span class="eyebrow-txt">L2 · API · AI-АВТОМАТИЗАЦИЯ</span>
+      </p>
+      <h1 id="heroTitle" class="display-h1">
+        <span class="sline" data-scramble data-en="Production Operations">Эксплуатация систем</span>
+        <span class="sline" data-scramble data-en="and AI Automation">и AI-автоматизация</span>
+      </h1>
+      <p class="story-p" id="heroCopy" data-en="I diagnose Linux, Docker, SQL and REST API incidents and turn recurring bottlenecks into reliable Python services and verified multi-agent pipelines.">Диагностирую сбои Linux, Docker, SQL и REST API, а повторяющуюся рутину превращаю в устойчивые Python-сервисы и проверенные многоагентные пайплайны.</p>
+      <div class="hero-actions" id="heroActions">
+        <button type="button" class="pill-light" data-jump="18">
+          <span data-en="VIEW 4 CASES">СМОТРЕТЬ 4 КЕЙСА</span>
+          <span class="pill-disc" aria-hidden="true">+</span>
+        </button>
+        <a class="pill-dark" href="https://t.me/sunderergod" target="_blank" rel="noopener noreferrer">TELEGRAM @SUNDERERGOD</a>
+      </div>
+      <p class="hero-footnote mono" id="heroMeta" data-en="80+ SLA tickets/wk previously · 20-30% fewer repeats via KB · Remote UTC+5">80+ заявок по SLA/нед ранее · минус 20-30% повторов (БЗ) · Удалённо UTC+5</p>
+    </section>
+
+    <!-- MOMENT B: PROCESS (scrambles in as the signal splits into the brush) -->
+    <section id="secB" class="story-block secb-block" aria-labelledby="secBTitle">
+      <p class="eyebrow" data-scramble data-en="ENGINEERING APPROACH">
+        <span class="ring-icon" aria-hidden="true"></span>
+        <span class="eyebrow-txt">ИНЖЕНЕРНЫЙ ПОДХОД</span>
+      </p>
+      <h2 id="secBTitle" class="display-h2">
+        <span class="sline" data-scramble data-en="One Flow.">Один поток.</span>
+        <span class="sline" data-scramble data-en="From Outage to Service.">От сбоя до сервиса.</span>
+      </h2>
+      <p class="story-p" data-en="Log triage, Swagger checks and SQL diagnostics stay grounded in real ops. Python automation removes the manual loop without bloated stacks.">Разбор логов, сверка Swagger и SQL-диагностика без лишних фреймворков. Python снимает ручную рутину и оставляет прозрачные журналы.</p>
+    </section>
+
+    <!-- MOMENT C: QUALITY (centered beneath the woven hourglass) -->
+    <section id="secC" class="story-block secc-block" aria-labelledby="secCTitle">
+      <p class="eyebrow eyebrow-center" data-scramble data-en="QUALITY CONTOUR">
+        <span class="ring-icon" aria-hidden="true"></span>
+        <span class="eyebrow-txt">КОНТУР КАЧЕСТВА</span>
+      </p>
+      <h2 id="secCTitle" class="display-h2-sm">
+        <span class="sline" data-scramble data-en="Specs, Fresh Review and Smoke Tests">Спецификация, свежее ревью и smoke-тест</span>
+        <span class="sline" data-scramble data-en="Inside One Pipeline">в одном контуре</span>
+      </h2>
+    </section>
+
+    <!-- FINAL DASHBOARD (rises in 3D perspective out of the 720-strand radial iris) -->
+    <section id="dashboard" class="dash-wrap" aria-label="Инженерные кейсы и стек" data-en-aria-label="Engineering cases and stack">
+      <div class="dash-card" id="dashCard">
+        <div class="dash-side" role="tablist" aria-orientation="vertical" aria-label="Разделы дашборда" data-en-aria-label="Dashboard sections">
+          <div class="dash-side-head mono" data-en="WORKSPACE">ПОРТФОЛИО</div>
+          <button type="button" role="tab" id="tab-overview" aria-selected="true" aria-controls="pane-overview" class="dash-tab is-active" data-tab="overview" data-en="Overview">Обзор</button>
+          <button type="button" role="tab" id="tab-case-1" aria-selected="false" aria-controls="pane-case-1" tabindex="-1" class="dash-tab" data-tab="case-1" data-en="01 · FTS5 Archive">01 · Поиск FTS5</button>
+          <button type="button" role="tab" id="tab-case-2" aria-selected="false" aria-controls="pane-case-2" tabindex="-1" class="dash-tab" data-tab="case-2" data-en="02 · Telegram Bot">02 · Telegram-бот</button>
+          <button type="button" role="tab" id="tab-case-3" aria-selected="false" aria-controls="pane-case-3" tabindex="-1" class="dash-tab" data-tab="case-3" data-en="03 · Multi-Agent QA">03 · Оркестрация AI</button>
+          <button type="button" role="tab" id="tab-case-4" aria-selected="false" aria-controls="pane-case-4" tabindex="-1" class="dash-tab" data-tab="case-4" data-en="04 · Video Pipeline">04 · Видео-конвейер</button>
+          <button type="button" role="tab" id="tab-stack" aria-selected="false" aria-controls="pane-stack" tabindex="-1" class="dash-tab" data-tab="stack" data-en="Stack & Limits">Стек и границы</button>
+          <div class="dash-side-foot">
+            <button type="button" class="dash-replay mono" data-jump="0" data-en="↑ Replay film">↑ В начало фильма</button>
           </div>
         </div>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="#case-1" data-en="Explore cases">Смотреть кейсы</a>
-          <a class="btn btn-ghost" href="https://t.me/sunderergod" target="_blank" rel="noopener noreferrer">Telegram @sunderergod</a>
+
+        <div class="dash-main">
+          <div class="dash-topbar">
+            <div>
+              <div class="dash-title" id="dashHeading" data-en="Anonymized Engineering Cases">Обезличенные инженерные кейсы</div>
+              <div class="dash-sub mono" data-en="No commercial data, secrets or client names">Без коммерческих данных, секретов и имён клиентов</div>
+            </div>
+            <div class="dash-chips">
+              <span class="chip chip-teal mono" data-en="L2 + API">L2 + API</span>
+              <span class="chip mono" data-en="Remote UTC+5">Удалённо UTC+5</span>
+            </div>
+          </div>
+
+          <div class="dash-kpis">
+            <div class="kpi"><span class="kpi-l mono" data-en="ROLE">ПРОФИЛЬ</span><b class="kpi-v">L2 / AI Ops</b></div>
+            <div class="kpi"><span class="kpi-l mono" data-en="PREVIOUS SLA">SLA РАНЕЕ</span><b class="kpi-v" data-en="80+ / wk">80+ / нед</b></div>
+            <div class="kpi"><span class="kpi-l mono" data-en="KB IMPACT">ЭФФЕКТ БЗ</span><b class="kpi-v" data-en="-20..30% rep">-20..30% повт</b></div>
+            <div class="kpi"><span class="kpi-l mono" data-en="CASES">КЕЙСЫ</span><b class="kpi-v" data-en="4 builds">4 проекта</b></div>
+          </div>
+
+          <div class="dash-bar">
+            <div class="dash-bar-txt">
+              <span class="mono" data-en="DIRECT CONTACT">ПРЯМАЯ СВЯЗЬ</span>
+              <strong>kotenevp35@mail.ru</strong>
+            </div>
+            <div class="dash-bar-actions">
+              <a class="pill-light pill-sm" href="https://t.me/sunderergod" target="_blank" rel="noopener noreferrer">Telegram @sunderergod</a>
+              <a class="pill-dark pill-sm" href="mailto:kotenevp35@mail.ru" data-en="Email">Написать</a>
+            </div>
+          </div>
+
+          <!-- TAB: OVERVIEW -->
+          <div class="dash-pane is-active" role="tabpanel" id="pane-overview" aria-labelledby="tab-overview" data-pane="overview">
+            <div class="overview-grid">
+              <div class="panel-inner">
+                <div class="inner-head mono" data-en="FOCUS DISTRIBUTION">РАСПРЕДЕЛЕНИЕ ПРАКТИКИ</div>
+                <div class="bars-3d" aria-hidden="true">
+                  <div class="bar-col"><div class="bar-fill" style="--h:88%"></div><span>Ops</span></div>
+                  <div class="bar-col"><div class="bar-fill" style="--h:76%"></div><span>API</span></div>
+                  <div class="bar-col"><div class="bar-fill" style="--h:68%"></div><span>Py</span></div>
+                  <div class="bar-col"><div class="bar-fill" style="--h:60%"></div><span>AI</span></div>
+                  <div class="bar-col"><div class="bar-fill" style="--h:42%"></div><span>SQL</span></div>
+                </div>
+                <p class="inner-note" data-en="Linux, Docker, REST API and Python first. PostgreSQL plans, FastAPI and evals in active growth.">Основа: Linux, Docker, REST API и Python. В росте: планы запросов PostgreSQL, FastAPI и evals.</p>
+              </div>
+              <div class="panel-inner">
+                <div class="inner-head mono" data-en="RECENT HIGHLIGHTS">НЕДАВНЯЯ ПРАКТИКА</div>
+                <div class="note-item">
+                  <b data-en="Zero-bloat background automation">Отказоустойчивый фон</b>
+                  <span data-en="Live proxy hot-reload in urllib loop, OS scheduler restart, structured failure logs.">Горячее перечитывание прокси на stdlib urllib без рестарта и прозрачный лог сбоев.</span>
+                </div>
+                <div class="note-item">
+                  <b data-en="Independent QA gates">Независимые QA-ворота</b>
+                  <span data-en="Isolated cwd/env execution, deterministic lint and fresh-context review before handoff.">Изолированный запуск (пустой cwd, env без секретов), линтер и свежее ревью.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="tiles-grid">
+              <button type="button" class="case-tile" data-tab-jump="case-1">
+                <span class="tile-tag mono" data-en="CASE 01">КЕЙС 01</span>
+                <b data-en="Price Archive FTS5">Архив цен и FTS5</b>
+                <span data-en="Python · SQLite FTS5 · Offline">Python · SQLite FTS5 · Локально</span>
+              </button>
+              <button type="button" class="case-tile" data-tab-jump="case-2">
+                <span class="tile-tag mono" data-en="CASE 02">КЕЙС 02</span>
+                <b data-en="Hot-Reload Telegram Bot">Telegram-бот с hot-reload</b>
+                <span data-en="urllib · Logs · Scheduler">urllib · Логи · Планировщик</span>
+              </button>
+              <button type="button" class="case-tile" data-tab-jump="case-3">
+                <span class="tile-tag mono" data-en="CASE 03">КЕЙС 03</span>
+                <b data-en="Multi-Agent QA Pipeline">Оркестрация AI и QA</b>
+                <span data-en="Claude · Codex · Gemini · OWASP">Claude · Codex · Gemini · OWASP</span>
+              </button>
+              <button type="button" class="case-tile" data-tab-jump="case-4">
+                <span class="tile-tag mono" data-en="CASE 04">КЕЙС 04</span>
+                <b data-en="Automated Video Pipeline">Видео-конвейер</b>
+                <span data-en="Remotion · ffmpeg · Whisper">Remotion · ffmpeg · Whisper</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- TAB: CASE 1 -->
+          <div class="dash-pane" role="tabpanel" id="pane-case-1" aria-labelledby="tab-case-1" data-pane="case-1" hidden>
+            <div class="case-detail">
+              <div class="case-tags mono"><span>Python</span><span>SQLite FTS5</span><span>JSON / CSV</span><span data-en="Offline Index">Офлайн-индекс</span></div>
+              <h3 data-en="Price Archive Aggregation & Full-Text Search">Агрегация архива цен и полнотекстовый поиск</h3>
+              <p class="detail-lead" data-en="Local Python service capturing historical catalog snapshots with instant offline search via SQLite FTS5.">Локальный Python-сервис: сохраняет исторические снимки каталога и ищет по архиву без повторных запросов к внешнему источнику.</p>
+              <div class="triad-grid">
+                <div class="triad-box"><span class="mono" data-en="PROBLEM">ЗАДАЧА</span><p data-en="Repeated fetches hit rate limits and lose historical price context.">Повторные запросы упираются в лимиты и не дают сравнивать прошлые периоды.</p></div>
+                <div class="triad-box"><span class="mono" data-en="SOLUTION">РЕШЕНИЕ</span><p data-en="Split ingestion from storage and indexed titles/attributes with SQLite FTS5.">Разделил слой импорта и хранения, построил полнотекстовый индекс SQLite FTS5 по названиям и атрибутам.</p></div>
+                <div class="triad-box"><span class="mono" data-en="OUTCOME">ИТОГ</span><p data-en="Offline queries run locally with zero redundant traffic; base for monitoring pilots.">Выборка по архиву работает локально без лишней нагрузки на сеть. Основа для пилотов мониторинга.</p></div>
+              </div>
+              <p class="inner-note" data-en="Anonymized personal build: commercial data and internal endpoints excluded.">Обезличенная личная разработка: коммерческие данные и внутренние адреса исключены.</p>
+            </div>
+          </div>
+
+          <!-- TAB: CASE 2 -->
+          <div class="dash-pane" role="tabpanel" id="pane-case-2" aria-labelledby="tab-case-2" data-pane="case-2" hidden>
+            <div class="case-detail">
+              <div class="case-tags mono"><span>Python</span><span>urllib</span><span>Hot-Reload</span><span data-en="Task Scheduler">Планировщик ОС</span></div>
+              <h3 data-en="Self-Recovering Telegram Bot with Hot Proxy Reload">Telegram-бот с горячей перезагрузкой прокси</h3>
+              <p class="detail-lead" data-en="Background Python service on standard library urllib routing mobile text/voice tasks with live recovery.">Фоновый Python-сервис на стандартном urllib без тяжёлых зависимостей: принимает текстовые и голосовые задачи, сам восстанавливает связь.</p>
+              <div class="triad-grid">
+                <div class="triad-box"><span class="mono" data-en="PROBLEM">ЗАДАЧА</span><p data-en="Proxy or route shifts silently froze polling and dropped messages.">При смене прокси или маршрута фоновый бот зависал и терял сообщения до ручного рестарта.</p></div>
+                <div class="triad-box"><span class="mono" data-en="SOLUTION">РЕШЕНИЕ</span><p data-en="Live proxy hot-reload inside the polling loop, structured logs and OS auto-restart.">Перечитывание настроек прокси на лету без рестарта, логирование сбоев и автозапуск через планировщик ОС.</p></div>
+                <div class="triad-box"><span class="mono" data-en="OUTCOME">ИТОГ</span><p data-en="Reliable daily mobile dispatch with transparent disconnect diagnostics.">Устойчивая ежедневная работа с телефона и прозрачная диагностика обрывов по журналу.</p></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB: CASE 3 -->
+          <div class="dash-pane" role="tabpanel" id="pane-case-3" aria-labelledby="tab-case-3" data-pane="case-3" hidden>
+            <div class="case-detail">
+              <div class="case-tags mono"><span>Claude Code</span><span>Codex</span><span>Gemini</span><span>OWASP</span><span>Lint</span></div>
+              <h3 data-en="Multi-Agent Engineering Pipeline & Safety Gates">Оркестрация AI-агентов и независимый контроль качества</h3>
+              <p class="detail-lead" data-en="Spec-driven workflow where several models execute tasks and an independent reviewer, linter and OWASP checklist verify output.">Рабочий конвейер по спецификации: несколько моделей исполняют задачи, а результат проверяет независимый ревьюер, линтер и чек-лист OWASP.</p>
+              <div class="triad-grid">
+                <div class="triad-box"><span class="mono" data-en="PROBLEM">ЗАДАЧА</span><p data-en="Single-chat coding drops context, swallows encoding errors, leaks processes or hallucinates checks.">Один чат теряет контекст, глотает ошибки кодировки, оставляет висячие процессы и выдумывает тесты.</p></div>
+                <div class="triad-box"><span class="mono" data-en="SOLUTION">РЕШЕНИЕ</span><p data-en="Isolated execution (empty cwd, env without secrets), mandatory fresh review, deterministic lint and smoke tests.">Изолированный запуск (пустой cwd, env без секретов), обязательное свежее ревью, детерминированный линтер и живой smoke-тест.</p></div>
+                <div class="triad-box"><span class="mono" data-en="OUTCOME">ИТОГ</span><p data-en="Catches regex boundaries, browser leaks, encoding traps and SHA-256 verification before delivery.">Ошибки ловятся до сдачи: границы регулярных выражений, утечки headless-браузеров, кодировки и проверка SHA-256.</p></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB: CASE 4 -->
+          <div class="dash-pane" role="tabpanel" id="pane-case-4" aria-labelledby="tab-case-4" data-pane="case-4" hidden>
+            <div class="case-detail">
+              <div class="case-tags mono"><span>Python</span><span>Remotion</span><span>ffmpeg</span><span data-en="Local Whisper">Локальный Whisper</span></div>
+              <h3 data-en="Automated Video Assembly with Word-Level Timing">Автоматический видео-конвейер с word-level субтитрами</h3>
+              <p class="detail-lead" data-en="Local media pipeline turning raw voice and scripts into verified MP4 clips without manual slicing or cloud transcription.">Локальный цикл без облачных подписок: от сырого голоса и сценария до проверенного видео с точными таймингами каждого слова.</p>
+              <div class="triad-grid">
+                <div class="triad-box"><span class="mono" data-en="PROBLEM">ЗАДАЧА</span><p data-en="Manual subtitle timing, cuts and audio QA consume hours per short clip.">Ручная раскладка субтитров, переходов и проверка звука съедают часы на один короткий ролик.</p></div>
+                <div class="triad-box"><span class="mono" data-en="SOLUTION">РЕШЕНИЕ</span><p data-en="ffmpeg normalization, local Whisper word timestamps, parameterized Remotion templates and keyframe QA.">Нормализация через ffmpeg, локальный Whisper с пословными таймингами, шаблоны Remotion и QA кадров.</p></div>
+                <div class="triad-box"><span class="mono" data-en="OUTCOME">ИТОГ</span><p data-en="Reproducible voice-to-MP4 render with visual verification before final export.">Воспроизводимый рендер из голоса в MP4 с проверкой ключевых кадров до финального экспорта.</p></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB: STACK -->
+          <div class="dash-pane" role="tabpanel" id="pane-stack" aria-labelledby="tab-stack" data-pane="stack" hidden>
+            <div class="stack-grid">
+              <div class="panel-inner">
+                <div class="inner-head mono" data-en="PRODUCTION CORE">УВЕРЕННЫЙ ПРОДАКШН</div>
+                <p data-en="Linux (SSH, logs, networking, disks), Docker (logs & diagnostics), REST API, Swagger UI, HTTP codes, JSON, SQL (MS SQL Server, SQLite FTS5), InfluxDB, Python automation, Windows Server, VPN, SLA, ITSM.">Linux (SSH, журналы, сеть, диски), Docker (логи и диагностика), REST API, Swagger UI, HTTP-коды, JSON, SQL (MS SQL Server, SQLite FTS5), InfluxDB, Python-автоматизация, Windows Server, VPN, SLA, ITSM.</p>
+              </div>
+              <div class="panel-inner">
+                <div class="inner-head mono" data-en="DAILY AI WORKFLOW">ЕЖЕДНЕВНАЯ AI-ПРАКТИКА</div>
+                <p data-en="Claude Code, Codex, Gemini, multi-agent orchestration, fresh-context code review, OWASP checks, Playwright, Remotion, ffmpeg, local Whisper.">Claude Code, Codex, Gemini, оркестрация агентов, свежее code review, проверки безопасности (OWASP), Playwright, Remotion, ffmpeg, локальный Whisper.</p>
+              </div>
+              <div class="panel-inner">
+                <div class="inner-head mono" data-en="GROWING INTO">В АКТИВНОМ РАЗВИТИИ</div>
+                <p data-en="PostgreSQL (indexes, query plans), FastAPI, pytest, CI/CD, RAG pipelines and LLM evals.">PostgreSQL (индексы, планы запросов), FastAPI, pytest, CI/CD, RAG-пайплайны и оценка качества ответов LLM (evals).</p>
+              </div>
+              <div class="panel-inner">
+                <div class="inner-head mono" data-en="WHAT I DO NOT CLAIM">ЧЕГО НЕ ЗАЯВЛЯЮ</div>
+                <p data-en="I do not claim 3+ years of commercial Java/Node.js/C# or production Kubernetes/OpenStack. I ramp up fast via logs, code and English B1 docs.">Не заявляю 3+ лет коммерческой разработки на Java/Node.js/C# или продакшн Kubernetes/OpenStack. Быстро разбираюсь по логам, коду и документации (английский B1).</p>
+              </div>
+            </div>
+            <p class="edu mono" data-en="Nizhnevartovsk State University · CS Bachelor 2025 · Remote (UTC+5)">НВГУ · Информатика и вычислительная техника (бакалавр, 2025) · Удалённо (РФ, UTC+5)</p>
+          </div>
         </div>
-        <p class="scroll-hint mono" data-en="Scroll to navigate 3D scenes">Листай вниз: 3D-сцена реагирует на каждый кейс</p>
       </div>
     </section>
 
-    <section id="case-1" class="chapter align-right" data-idx="1">
-      <article class="panel case-panel">
-        <div class="case-meta mono">
-          <span class="badge">CASE 01</span>
-          <span data-en="ARCHIVE SEARCH ENGINE">ПОИСКОВЫЙ ИНДЕКС</span>
-        </div>
-        <h2 data-en="Price Archive Aggregation & Full-Text Search">Агрегация архива цен и полнотекстовый поиск</h2>
-        <p class="summary" data-en="Local Python service that captures historical catalog snapshots and executes instant offline lookups via SQLite FTS5 without hammering external endpoints.">Локальный Python-сервис: сохраняет исторические снимки каталога и ищет по архиву без повторных обращений к внешнему источнику.</p>
-        <div class="tags mono">
-          <span>Python</span><span>SQLite FTS5</span><span>JSON / CSV</span><span>Offline Index</span>
-        </div>
-        <div class="triad">
-          <div>
-            <h3 data-en="Problem">Задача</h3>
-            <p data-en="Repeated fetches hit rate limits and lose historical price context across time.">Повторные запросы упираются в лимиты и не дают сравнивать прошлые периоды.</p>
-          </div>
-          <div>
-            <h3 data-en="Architecture">Решение</h3>
-            <p data-en="Separated snapshot ingestion from storage, indexed titles and attributes with SQLite FTS5.">Разделил слой импорта и хранения, построил полнотекстовый индекс SQLite FTS5 по названиям и атрибутам.</p>
-          </div>
-          <div>
-            <h3 data-en="Outcome">Итог</h3>
-            <p data-en="Historical queries run locally with zero redundant network traffic; clean base for monitoring pilots.">Выборка по архиву работает локально без лишней нагрузки на сеть. Готовая основа для пилотов мониторинга.</p>
-          </div>
-        </div>
-        <p class="foot-note" data-en="Anonymized personal build: commercial data and internal endpoints excluded.">Обезличенная личная разработка: коммерческие данные и внутренние адреса исключены.</p>
-      </article>
-    </section>
-
-    <section id="case-2" class="chapter align-left" data-idx="2">
-      <article class="panel case-panel">
-        <div class="case-meta mono">
-          <span class="badge">CASE 02</span>
-          <span data-en="RESILIENT AUTOMATION">ОТКАЗОУСТОЙЧИВОСТЬ</span>
-        </div>
-        <h2 data-en="Self-Recovering Telegram Bot with Hot Proxy Reload">Telegram-бот с горячей перезагрузкой прокси</h2>
-        <p class="summary" data-en="Background Python service on standard library urllib that routes mobile text/voice tasks and recovers live when network routes shift.">Фоновый Python-сервис на стандартном urllib без тяжёлых зависимостей: принимает текстовые и голосовые задачи, сам восстанавливает связь.</p>
-        <div class="tags mono">
-          <span>Python</span><span>urllib</span><span>Hot-Reload</span><span>Task Scheduler</span>
-        </div>
-        <div class="triad">
-          <div>
-            <h3 data-en="Problem">Задача</h3>
-            <p data-en="Proxy or network changes silently froze background polling and dropped incoming messages.">При смене прокси или маршрута фоновый бот зависал и терял сообщения до ручного перезапуска.</p>
-          </div>
-          <div>
-            <h3 data-en="Architecture">Решение</h3>
-            <p data-en="Live proxy config hot-reload inside the polling loop, structured error logging and OS-level auto-restart.">Перечитывание настроек прокси на лету без рестарта, логирование сбоев и автозапуск через планировщик ОС.</p>
-          </div>
-          <div>
-            <h3 data-en="Outcome">Итог</h3>
-            <p data-en="Reliable daily remote dispatch from phone with transparent diagnostics on every disconnect.">Устойчивая ежедневная работа с телефона и прозрачная диагностика обрывов по журналу.</p>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <section id="case-3" class="chapter align-right" data-idx="3">
-      <article class="panel case-panel">
-        <div class="case-meta mono">
-          <span class="badge">CASE 03</span>
-          <span data-en="MULTI-AGENT QA">ОРКЕСТРАЦИЯ AI И QA</span>
-        </div>
-        <h2 data-en="Multi-Agent Engineering Pipeline & Safety Gates">Оркестрация AI-агентов и независимый контроль качества</h2>
-        <p class="summary" data-en="Specification-driven workflow combining Claude Code, Codex and Gemini with fresh-context code review, OWASP checks and deterministic Python gates.">Рабочий конвейер по спецификации: несколько моделей исполняют задачи, а результат проверяет независимый ревьюер, линтер и чек-лист OWASP.</p>
-        <div class="tags mono">
-          <span>Claude Code</span><span>Codex</span><span>Gemini</span><span>OWASP</span><span>Lint</span>
-        </div>
-        <div class="triad">
-          <div>
-            <h3 data-en="Problem">Задача</h3>
-            <p data-en="Single-chat AI coding drops context, swallows encoding errors, leaves orphan processes or hallucinates checks.">Один чат теряет контекст, глотает ошибки кодировки, оставляет висячие процессы и выдумывает тесты.</p>
-          </div>
-          <div>
-            <h3 data-en="Architecture">Решение</h3>
-            <p data-en="Isolated execution (empty cwd, env without secrets), mandatory fresh-context review, deterministic lint and smoke verification before handoff.">Изолированный запуск (пустой cwd, env без секретов), обязательное свежее ревью, детерминированный линтер и живой smoke-тест.</p>
-          </div>
-          <div>
-            <h3 data-en="Outcome">Итог</h3>
-            <p data-en="Catches subtle bugs before delivery: regex boundaries, browser process leaks, encoding traps and SHA-256 verification.">Ошибки ловятся до сдачи: границы регулярных выражений, утечки headless-браузеров, кодировки и проверка SHA-256.</p>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <section id="case-4" class="chapter align-left" data-idx="4">
-      <article class="panel case-panel">
-        <div class="case-meta mono">
-          <span class="badge">CASE 04</span>
-          <span data-en="MEDIA PIPELINE">ВИДЕО-КОНВЕЙЕР</span>
-        </div>
-        <h2 data-en="Automated Video Assembly with Word-Level Timing">Автоматический видео-конвейер с word-level субтитрами</h2>
-        <p class="summary" data-en="Fully local media pipeline turning raw voice recordings and scripts into verified vertical videos without manual audio slicing or cloud transcription.">Локальный цикл без облачных подписок: от сырого голоса и сценария до проверенного видео с точными таймингами каждого слова.</p>
-        <div class="tags mono">
-          <span>Python</span><span>Remotion</span><span>ffmpeg</span><span>Local Whisper</span>
-        </div>
-        <div class="triad">
-          <div>
-            <h3 data-en="Problem">Задача</h3>
-            <p data-en="Manual subtitle timing, transitions and audio QA consume hours per short clip and do not scale.">Ручная раскладка субтитров, переходов и проверка звука съедают часы на один короткий ролик.</p>
-          </div>
-          <div>
-            <h3 data-en="Architecture">Решение</h3>
-            <p data-en="ffmpeg normalization, local Whisper word timestamps, parameterized Remotion templates and automated keyframe checks.">Нормализация через ffmpeg, локальный Whisper с пословными таймингами, параметризованные шаблоны в Remotion и QA кадров.</p>
-          </div>
-          <div>
-            <h3 data-en="Outcome">Итог</h3>
-            <p data-en="Reproducible local rendering from voice to MP4 with visual verification prior to final export.">Воспроизводимый рендер из голоса в MP4 с проверкой ключевых кадров до финального экспорта.</p>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <section id="stack" class="chapter align-center" data-idx="5">
-      <div class="panel stack-panel">
-        <div class="case-meta mono">
-          <span class="badge">CAPABILITIES</span>
-          <span data-en="HONEST BOUNDARIES">ЧЕСТНО О СТЕКЕ</span>
-        </div>
-        <h2 data-en="Stack, experience boundaries & contact">Стек, границы опыта и связь</h2>
-        <div class="stack-grid">
-          <div class="stack-card">
-            <h3 data-en="Production core">Уверенный продакшн</h3>
-            <p data-en="Linux (SSH, logs, networking, disks), Docker (logs and diagnostics), REST API, Swagger UI, HTTP codes, JSON, SQL (MS SQL Server, SQLite FTS5), InfluxDB, Python automation, Windows Server, VPN, SLA, ITSM.">Linux (SSH, журналы, сеть, диски), Docker (логи и диагностика), REST API, Swagger UI, HTTP-коды, JSON, SQL (MS SQL Server, SQLite FTS5), InfluxDB, Python-автоматизация, Windows Server, VPN, SLA, ITSM.</p>
-          </div>
-          <div class="stack-card">
-            <h3 data-en="Daily AI workflow">Ежедневная AI-практика</h3>
-            <p data-en="Claude Code, Codex, Gemini, multi-agent orchestration, fresh-context code review, OWASP security checks, Playwright, Remotion, ffmpeg, local Whisper.">Claude Code, Codex, Gemini, оркестрация агентов, свежее code review, проверки безопасности (OWASP), Playwright, Remotion, ffmpeg, локальный Whisper.</p>
-          </div>
-          <div class="stack-card">
-            <h3 data-en="Growing into">В активном развитии</h3>
-            <p data-en="PostgreSQL (indexes, query plans), FastAPI, pytest, CI/CD, RAG pipelines and LLM response evaluation (evals).">PostgreSQL (индексы, планы запросов), FastAPI, pytest, CI/CD, RAG-пайплайны и оценка качества ответов LLM (evals).</p>
-          </div>
-          <div class="stack-card">
-            <h3 data-en="What I do not claim">Чего не заявляю</h3>
-            <p data-en="I do not claim 3+ years of commercial Java/Node.js/C# or production Kubernetes/OpenStack. I ramp up fast using logs, code reading and English B1 documentation.">Не заявляю 3+ лет коммерческой разработки на Java/Node.js/C# или продакшн Kubernetes/OpenStack. Быстро разбираюсь по логам, коду и документации (английский B1).</p>
-          </div>
-        </div>
-        <div class="contact-footer">
-          <div class="cta-row">
-            <a class="btn btn-primary" href="https://t.me/sunderergod" target="_blank" rel="noopener">Telegram @sunderergod</a>
-            <a class="btn btn-ghost" href="mailto:kotenevp35@mail.ru">kotenevp35@mail.ru</a>
-          </div>
-          <p class="edu mono" data-en="Nizhnevartovsk State University · CS Bachelor 2025 · Remote (UTC+5)">НВГУ · Информатика и вычислительная техника (бакалавр, 2025) · Удалённо (РФ, UTC+5)</p>
-        </div>
-      </div>
-    </section>
-  </main>
+    <div class="scroll-cue mono" id="scrollCue" data-en="SCROLL TO PLAY">ЛИСТАЙ ВНИЗ</div>
+  </div>
 
   <script type="module" src="./scene.js"></script>
 </body>

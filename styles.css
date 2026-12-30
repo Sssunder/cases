@@ -188,9 +188,9 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--blue); outline-
 .hero-block::before, .secb-block::before {
   content: "";
   position: absolute;
-  inset: -130px -160px;
+  inset: -140px -180px;
   z-index: -1;
-  background: radial-gradient(ellipse 68% 66% at 44% 50%, rgba(7, 9, 12, 0.72) 0%, rgba(7, 9, 12, 0.28) 54%, transparent 100%);
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(7, 9, 12, 0.72) 0%, rgba(7, 9, 12, 0.28) 54%, rgba(7, 9, 12, 0) 100%);
   pointer-events: none;
 }
 .secb-block {
@@ -209,9 +209,9 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--blue); outline-
 .secc-block::before {
   content: "";
   position: absolute;
-  inset: -60px -120px;
+  inset: -60px -140px;
   z-index: -1;
-  background: radial-gradient(ellipse 65% 65% at 50% 50%, rgba(7, 9, 12, 0.68) 0%, transparent 100%);
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(7, 9, 12, 0.68) 0%, rgba(7, 9, 12, 0) 100%);
   pointer-events: none;
 }
 
